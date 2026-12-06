@@ -19,4 +19,12 @@ public class Perro extends Mascota {
 		System.out.println("Serviste croquetas a " + getNombre());
 		setHambre(getHambre() - 50);
 	}
+	@Override
+	public void dormir() {
+		System.out.println("Pusiste en la cama a " + getNombre());
+		setFelicidad(getFelicidad() - 10);
+		setEnergia(getEnergia() + 75);
+		if(getEnergia() > 100)
+			setEnergia(100);
+	}
 }

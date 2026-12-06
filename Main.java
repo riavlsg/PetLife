@@ -39,7 +39,7 @@ public class Main {
 					+ "   (0) para SALIR\r\n"
 					+ "--------------------------------------------------------------------------------\r\n"
 					+ "  >> Ingresa el número de tu elección: ");
-			int opcion = in.nextInt();
+			int opcion;
 			//lamentablemente me falta validar bien el tema de recibir la opción y q no acepte letras xd
 			if (in.hasNextInt()) {
                 opcion = in.nextInt();
@@ -94,25 +94,64 @@ public class Main {
 		
 		System.out.println(perro.getNombre() + " quiere jugar a la pelota!");
 		System.out.println("(1) Ignorar\n(2) Jugar");
-		int opcion = in.nextInt();
-		switch(opcion) {
-		case 1:
+		int opcion = 0;
+		while(!(0 < opcion || opcion > 2))
+		{
+			if (in.hasNextInt()) {
+				opcion = in.nextInt();
+			switch(opcion) {
+			case 1:
+				{
+					System.out.println(perro.getNombre() + " está triste.");
+					System.out.println("Felicidad: " + perro.getFelicidad());
+				}
+				break;
+			case 2:
+				{
+					perro.jugar();
+					System.out.println("Energía: " + perro.getEnergia() + "\nFelicidad: " + perro.getFelicidad() + "\nHambre: " + perro.getHambre());
+				}
+				break;
+			default:
+				System.out.println("Dato inválido");
+				continue;
+			}
+		}
+		opcion = 0;
+		//Escoger siguiente acción!!!
+		while(!(opcion == 4)) {
+			System.out.println("(1) Dormir\n(2) Jugar\n(3) Alimentar\n(4) Abandonar");
+			if(in.hasNextInt()) 
+                opcion = in.nextInt();
+			switch(opcion) {
+			case 1:
 			{
-				System.out.println(perro.getNombre() + " está triste.");
-				System.out.println("Felicidad: " + perro.getFelicidad());
+				perro.dormir();
+				System.out.println("Energía: " + perro.getEnergia());
 			}
 			break;
-		case 2:
+			case 2:
 			{
 				perro.jugar();
 				System.out.println("Energía: " + perro.getEnergia() + "\nFelicidad: " + perro.getFelicidad() + "\nHambre: " + perro.getHambre());
 			}
-			break;
-		default:
-			break;
-		}
-		while(opcion > 1) {
-			System.out.println("(1) Dormir\n(2) Jugar\n(3) Alimentar");
+			continue;
+			case 3:
+			{
+				perro.jugar();
+				System.out.println("Energía: " + perro.getEnergia() + "\nFelicidad: " + perro.getFelicidad() + "\nHambre: " + perro.getHambre());
+			}
+			continue;
+			case 4:
+			{
+				System.out.println("Adios amigo...");
+				break;
+			}
+			default:
+				System.out.println("valor inválido");
+				continue;
+			}
 		}
 	}
+}
 }
