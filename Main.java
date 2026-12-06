@@ -4,7 +4,11 @@ public class Main {
 
 	public static void main(String[] args) {
 		Scanner in = new Scanner(System.in);
-		Mascota mascotas = new Mascota();
+		Usuario[] usuarios = new Usuario[5];
+		for (int i = 0; i < usuarios.length; i++) {
+            usuarios[i] = new Usuario();
+        }
+		Mascota[] mascotas = new Mascota[5];
 		boolean ejecutarMenu = false;
 		while(!ejecutarMenu) {
 			System.out.println("================================================================================\r\n"
@@ -20,6 +24,10 @@ public class Main {
 					+ "  ¡Bienvenido a PetLife! Antes de comenzar, identifícate:\r\n");
 			System.out.println("Nombre de Usuario: ");
 			String nombreUsuario = in.nextLine();
+			usuarios[0].setNombre(nombreUsuario);
+			System.out.println("¡Bienvenid@: " + nombreUsuario + "!");
+			System.out.println("--------------------------------------------------------------------------------");
+			System.out.println("   >> Ingresa el número de tu elección: \n");
 			System.out.println("(1) PERRO                (2) GATO\r\n"
 					+ "      /^ ^\\                    /\\_/\\\r\n"
 					+ "     / 0 0 \\                  ( o.o )\r\n"
@@ -31,16 +39,14 @@ public class Main {
 					+ "   (3) TORTUGA              (4) GUACAMAYA\r\n"
 					+ "      _____                    \\\\\r\n"
 					+ "    .'     '.                  (o>\r\n"
-					+ "   /  o   o  \\                 //\\\r\n"
+					+ "   /  o   o  \\                \\//\\\r\n"
 					+ "  |___________|                V_/_\r\n"
 					+ "    |_|   |_|                   ||\r\n"
 					+ "\r\n"
 					+ "--------------------------------------------------------------------------------\r\n"
 					+ "   (0) para SALIR\r\n"
-					+ "--------------------------------------------------------------------------------\r\n"
-					+ "  >> Ingresa el número de tu elección: ");
+					+ "--------------------------------------------------------------------------------\r\n");
 			int opcion;
-			//lamentablemente me falta validar bien el tema de recibir la opción y q no acepte letras xd
 			if (in.hasNextInt()) {
                 opcion = in.nextInt();
                 if (opcion > 4) {
@@ -53,6 +59,12 @@ public class Main {
                 continue;
             }
 			switch(opcion) {
+			case 0:
+				{
+					ejecutarMenu = true;
+					System.out.println("¡Hasta luego!");
+				}
+				break;
 			case 1:
 				{
 					Perrinho(in);
@@ -78,7 +90,7 @@ public class Main {
 			}
 		}
 	}
-	
+	// separé el main en varias subclases para cada mascota
 	
 	public static void Perrinho(Scanner entrada) {
 		Perro perro = new Perro();
@@ -109,7 +121,6 @@ public class Main {
 			case 2:
 				{
 					perro.jugar();
-					System.out.println("Energía: " + perro.getEnergia() + "\nFelicidad: " + perro.getFelicidad() + "\nHambre: " + perro.getHambre());
 				}
 				break;
 			default:
@@ -120,36 +131,39 @@ public class Main {
 		opcion = 0;
 		//Escoger siguiente acción!!!
 		while(!(opcion == 4)) {
-			System.out.println("(1) Dormir\n(2) Jugar\n(3) Alimentar\n(4) Abandonar");
+			System.out.println("(1) Dormir\n(2) Jugar\n(3) Alimentar\n(4) Abandonar\n(5) Ver estadísticas \n(6) Volver al menú principal");
 			if(in.hasNextInt()) 
                 opcion = in.nextInt();
 			switch(opcion) {
 			case 1:
 			{
 				perro.dormir();
-				System.out.println("Energía: " + perro.getEnergia());
 			}
 			break;
 			case 2:
 			{
 				perro.jugar();
-				System.out.println("Energía: " + perro.getEnergia() + "\nFelicidad: " + perro.getFelicidad() + "\nHambre: " + perro.getHambre());
 			}
 			continue;
 			case 3:
 			{
-				perro.jugar();
-				System.out.println("Energía: " + perro.getEnergia() + "\nFelicidad: " + perro.getFelicidad() + "\nHambre: " + perro.getHambre());
+				perro.alimentar();
 			}
 			continue;
 			case 4:
 			{
-				System.out.println("Adios amigo...");
+				System.out.println("Adiós amigo...");
 				break;
 			}
-			default:
-				System.out.println("valor inválido");
-				continue;
+			case 5:
+			{
+				perro.estadoMascota();
+			}
+			case 6:
+			{
+				opcion = 4;
+				break;
+			}
 			}
 		}
 	}

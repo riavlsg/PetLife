@@ -8,8 +8,7 @@ public class Mascota {
 	private int felicidad = 0;
 	
 	public Mascota() {
-	}
-	
+	}	
 	public Mascota(String nombre, int edad, int energia, int hambre, int felicidad) {
 		super();
 		this.nombre = nombre;
@@ -18,7 +17,6 @@ public class Mascota {
 		this.hambre = hambre;
 		this.felicidad = felicidad;
 	}
-	
 	public String getNombre() {
 		return nombre;
 	}
@@ -51,16 +49,38 @@ public class Mascota {
 	}
 
 	public void alimentar() {
-		System.out.println("Alimentaste a " + nombre);
-		hambre -= 50;
+		if(getHambre() == 0) {
+			System.out.println(getNombre() + " está satisfecho!");
+			setHambre(0);
+		}
+		else {
+			System.out.println("Alimentaste a " + nombre);
+			hambre -= 50;
+		}
+		estadoMascota();
 	}
 	public void jugar() {
-		System.out.println("Jugaste con " + nombre);
-		felicidad += 50;
-		energia -= 50;
+		setEnergia(getEnergia() - 50);
+		if (getFelicidad() == 100) {
+			setFelicidad(100);
+		}
+		else {
+			setFelicidad(getFelicidad() + 50);
+		}
+		estadoMascota();
 	}
 	public void dormir() {
-		System.out.println(" va a dormir la siesta");
-		setEnergia(100);
+		System.out.println("Pusiste en la cama a " + getNombre());
+		setFelicidad(getFelicidad() - 10);
+		if (getFelicidad() < 10) {
+			setFelicidad(0);
+		}
+		setEnergia(getEnergia() + 75);
+		if(getEnergia() > 100)
+			setEnergia(100);
+		estadoMascota();
+	}
+	public void estadoMascota() {
+		System.out.println("Felicidad: " + getFelicidad() + "\nEnergía: " + getEnergia() + "\nHambre: " + getHambre());
 	}
 }

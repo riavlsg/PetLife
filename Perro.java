@@ -10,21 +10,26 @@ public class Perro extends Mascota {
 	
 	@Override
 	public void jugar() {
-		System.out.println("Jugaste a la pelota con " + getNombre());
-		setFelicidad(getFelicidad() + 50);
-		setEnergia(getEnergia() - 50);
+		if(getEnergia() < 50 || getEnergia() == 0) {
+			System.out.println(getNombre() + " está muy cansado ahora y no puede jugar. ¡Déjalo descansar!");
+			setEnergia(getEnergia());
+		}
+		else {
+			System.out.println("Jugaste a la pelota con " + getNombre());
+			setEnergia(getEnergia() - 50);
+			if (getFelicidad() == 100) {
+				setFelicidad(100);
+			}
+			else {
+				setFelicidad(getFelicidad() + 50);
+			}
+		}
+		estadoMascota();
 	}
 	@Override
 	public void alimentar() {
 		System.out.println("Serviste croquetas a " + getNombre());
 		setHambre(getHambre() - 50);
-	}
-	@Override
-	public void dormir() {
-		System.out.println("Pusiste en la cama a " + getNombre());
-		setFelicidad(getFelicidad() - 10);
-		setEnergia(getEnergia() + 75);
-		if(getEnergia() > 100)
-			setEnergia(100);
+		System.out.println("Felicidad: " + getFelicidad() + "\nEnergía: " + getEnergia() + "\nHambre: " + getHambre());
 	}
 }
