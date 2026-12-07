@@ -1,9 +1,10 @@
 package petLife;
-import java.io.IOException;
 import java.util.Scanner;
+
 public class Main {
 	static boolean ejecutarMenu = false;
 	static String especie = "";
+	
 	public static void main(String[] args) 
 	{
 		Scanner in = new Scanner(System.in);
@@ -21,11 +22,11 @@ public class Main {
 					+ "                  ~ ¡Tu mejor amigo virtual! ~\r\n"
 					+ "================================================================================\r\n"
 					+ "\r\n"
-					+ "  ¡Bienvenido a PetLife! Antes de comenzar, identifícate:\r\n");
-			System.out.println("\n===== MENÚ PRINCIPAL =====");
-            System.out.println("1. Registrar usuario");
-            System.out.println("2. Ver usuarios / cambiar de usuario");
-            System.out.println("0. Salir");
+					+ "¡Bienvenido a PetLife! Antes de comenzar, identifícate:\n");
+			System.out.println("========== MENÚ PRINCIPAL ==========");
+            System.out.println("[1] Registrar usuario");
+            System.out.println("[2] Ver usuarios / cambiar de usuario");
+            System.out.println("[0] Salir de PetLife");
             if (in.hasNextInt()) {
                 opcion = in.nextInt();
             }
@@ -56,7 +57,7 @@ public class Main {
                 {
                 	for(int i = 0; i < totalUsuarios; i++)
                 	{
-                		System.out.println((i + 1) + " " + usuarios[i].nombre);
+                		System.out.println("[" + (i + 1) + "]. " + usuarios[i].nombre);
                 	}
                 	System.out.println("¿Qué usuario quieres ser?");
                 	int eleccion = 0;
@@ -105,7 +106,7 @@ public class Main {
                 System.out.println("Opción no válida.");
         }
     }
-	}
+}
 	public static void Mascotas(Scanner in, Usuario usuarioActual)
 	{
 		boolean salir = false;
@@ -114,7 +115,8 @@ public class Main {
 			Mascota[] mascotas = new Mascota[5];
 			System.out.println("--------------------------------------------------------------------------------");
 			System.out.println("   >> Ingresa el número de tu elección: \n");
-			System.out.println("(1) PERRO                (2) GATO\r\n"
+			System.out.println(""
+					+ "   [1] PERRO                [2] GATO\r\n"
 					+ "      /^ ^\\                    /\\_/\\\r\n"
 					+ "     / 0 0 \\                  ( o.o )\r\n"
 					+ "     V\\ Y /V                   > ^ <\r\n"
@@ -122,7 +124,7 @@ public class Main {
 					+ "     |    \\                  (       )\r\n"
 					+ "     || (__V                  \"\"\"\"\"--\r\n"
 					+ "\r\n"
-					+ "   (3) TORTUGA              (4) GUACAMAYA\r\n"
+					+ "   [3] TORTUGA              [4] GUACAMAYA\r\n"
 					+ "      _____                    \\\\\r\n"
 					+ "    .'     '.                  (o>\r\n"
 					+ "   /  o   o  \\                \\//\\\r\n"
@@ -130,7 +132,7 @@ public class Main {
 					+ "    |_|   |_|                   ||\r\n"
 					+ "\r\n"
 					+ "--------------------------------------------------------------------------------\r\n"
-					+ "   (0) para SALIR\r\n"
+					+ "   [0] para SALIR al menú principal\r\n"
 					+ "--------------------------------------------------------------------------------\r\n");
 				int opcion;
 				if (in.hasNextInt()) {
@@ -189,30 +191,17 @@ public class Main {
 				}
 			}
 		}
-	
-	// separé el main en varias subclases para cada mascota ACT: PUES YA NO bacteria🦠🦠🦠🦠🦠🧫
-	
 	public static boolean Animal(Scanner entrada, Usuario usuarioActual, Mascota mascotaEspecie) {	
 		Scanner in = new Scanner(System.in);
-		/*
-		System.out.println("   ^");
-        System.out.println("  / \\__");
-        System.out.println(" (     0\\__");
-        System.out.println(" /         /");
-        System.out.println("/   (_____/");
-        System.out.println("/_____/   U");
-        */    
+		   
         if(usuarioActual.tieneMascota() == false)
         {        	
-			System.out.println("¿Cómo se va a llamar tu " + especie + "?");
+			System.out.print("¿Cómo se va a llamar tu " + especie + "? ");
 			mascotaEspecie.setNombre(in.nextLine());
         }
         //No encontré forma de optimizarlo ACT: Sí encontré jeje
         if(!(usuarioActual.tieneMascota()))    
         	usuarioActual.setMascota(mascotaEspecie);
-        	
-        
-        
         if(usuarioActual.getMascota().getHambre() >= 60)
         {
         	eventoHambre(in, usuarioActual, mascotaEspecie);
@@ -270,7 +259,6 @@ public class Main {
 			}
 		}
 	return false;
-		
 }
 	public static void eventoJugar(Scanner entrada, Usuario usuarioActual, Mascota mascotaEspecie)
 	{
@@ -278,7 +266,7 @@ public class Main {
 		int opcion = 0;
 		while(!(0 < opcion || opcion > 2))
 		{
-			System.out.println(usuarioActual.getMascota().getNombre() + " quiere jugar contigo!");
+			System.out.println("¡" + usuarioActual.getMascota().getNombre() + " quiere jugar contigo!");
     		System.out.println("(1) Ignorar\n(2) Jugar");
 			if (in.hasNextInt()) {
 				opcion = in.nextInt();
@@ -287,7 +275,6 @@ public class Main {
 				{
 					usuarioActual.getMascota().triste();
 					System.out.println(usuarioActual.getMascota().getNombre() + " está triste.");					
-					System.out.println("Felicidad: " + usuarioActual.getMascota().getFelicidad());
 					usuarioActual.getMascota().estadoMascota();
 				}
 				break;
@@ -319,7 +306,6 @@ public class Main {
 					usuarioActual.getMascota().triste();
 					usuarioActual.getMascota().hambre();
 					System.out.println(usuarioActual.getMascota().getNombre() + " está triste y hambriento...");					
-					System.out.println("Felicidad: " + usuarioActual.getMascota().getFelicidad());
 					usuarioActual.getMascota().estadoMascota();
 				}
 				break;

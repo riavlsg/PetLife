@@ -39,7 +39,7 @@ public class Mascota {
 
     public void alimentar() {
         if (hambre == 0) {
-            System.out.println(nombre + " está satisfecho.");
+            System.out.println(nombre + " está satisfecho, no necesitas alimentarlo por ahora.");
         } else {
             setHambre(hambre - 50);
             System.out.println("Alimentaste a " + nombre + ".");
@@ -76,7 +76,7 @@ public class Mascota {
     }
     
     public void estadoMascota() {
-        System.out.println("\n=== ESTADO DE " + nombre.toUpperCase() + " ===");
+        System.out.println("\n===== ESTADÍSTICAS DE " + nombre.toUpperCase() + " =====");
         imprimirBarras(energia, hambre, felicidad);
     }
 
