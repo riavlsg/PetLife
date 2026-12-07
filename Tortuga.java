@@ -1,13 +1,23 @@
 package petLife;
 
 public class Tortuga extends Mascota {
-	
-	public Tortuga() {
-		
-	}
+    public Tortuga() {
+        super();
+    }
 
-	public Tortuga(String nombre, int edad, int energia, int hambre, int felicidad) {
-		super(nombre, edad, energia, hambre, felicidad);
-	}
-
+    public Tortuga(String nombre, int edad, int energia, int hambre, int felicidad) {
+        super(nombre, edad, energia, hambre, felicidad);
+    }
+    @Override
+    public void jugar() {
+        if (getEnergia() < 20) {
+            System.out.println(getNombre() + " está muy cansado para jugar. ¡Déjalo descansar!");
+        } else {
+            System.out.println("Le cepillaste el caparazón a " + getNombre() + "!");
+            setEnergia(getEnergia() - 20);
+            setHambre(getHambre() + 10);
+            setFelicidad(getFelicidad() + 30);
+        }
+        estadoMascota();
+    }
 }

@@ -1,15 +1,15 @@
 package petLife;
+import java.io.IOException;
 import java.util.Scanner;
 public class Main {
-
-	public static void main(String[] args) {
+	static boolean ejecutarMenu = false;
+	static String especie = "";
+	public static void main(String[] args) 
+	{
 		Scanner in = new Scanner(System.in);
 		Usuario[] usuarios = new Usuario[5];
-		for (int i = 0; i < usuarios.length; i++) {
-            usuarios[i] = new Usuario();
-        }
-		Mascota[] mascotas = new Mascota[5];
-		boolean ejecutarMenu = false;
+		int totalUsuarios = 0;
+		int opcion = 0;
 		while(!ejecutarMenu) {
 			System.out.println("================================================================================\r\n"
 					+ "      	           ____       __  __     _ ____     \r\n"
@@ -22,10 +22,96 @@ public class Main {
 					+ "================================================================================\r\n"
 					+ "\r\n"
 					+ "  ¡Bienvenido a PetLife! Antes de comenzar, identifícate:\r\n");
-			System.out.println("Nombre de Usuario: ");
-			String nombreUsuario = in.nextLine();
-			usuarios[0].setNombre(nombreUsuario);
-			System.out.println("¡Bienvenid@: " + nombreUsuario + "!");
+			System.out.println("\n===== MENÚ PRINCIPAL =====");
+            System.out.println("1. Registrar usuario");
+            System.out.println("2. Ver usuarios / cambiar de usuario");
+            System.out.println("0. Salir");
+            if (in.hasNextInt()) {
+                opcion = in.nextInt();
+            }
+            switch (opcion) {
+            case 1:
+                if (totalUsuarios == 5) {
+                    System.out.println("Ya se alcanzó el máximo de usuarios.");
+                    break;
+                }
+                System.out.print("Nombre del nuevo usuario: ");
+                in.nextLine();
+                String nombre = in.nextLine();
+                if (nombre.isEmpty()) {
+                    System.out.println("El nombre no puede estar vacío.");
+                    break;
+                }
+                usuarios[totalUsuarios] = new Usuario(nombre);
+                totalUsuarios++;
+                System.out.println("Usuario registrado correctamente.");
+                Mascotas(in, usuarios[totalUsuarios - 1]);
+                break;
+
+            case 2:
+                if (totalUsuarios == 0) {
+                    System.out.println("Todavía no hay usuarios registrados.");
+                } 
+                else 
+                {
+                	for(int i = 0; i < totalUsuarios; i++)
+                	{
+                		System.out.println((i + 1) + " " + usuarios[i].nombre);
+                	}
+                	System.out.println("¿Qué usuario quieres ser?");
+                	int eleccion = 0;
+                	if (in.hasNextInt()) {
+                        eleccion = in.nextInt();
+                    }
+                	if(eleccion > 0 && eleccion <= totalUsuarios)
+                	{                              	          
+                		if(usuarios[eleccion - 1].tieneMascota())
+                		{
+                			Mascota mascotita = usuarios[eleccion - 1].getMascota();
+                			if (mascotita instanceof Perro) {
+                                System.out.println("¡Bienvenido de vuelta! Tu perro " 
+                			+ mascotita.getNombre() + " te extrañaba.");
+                                Animal(in, usuarios[eleccion - 1], null);
+                            } 
+                            else if (mascotita instanceof Gato) {
+                                System.out.println("¡Bienvenido de vuelta! Tu gato " 
+                            + mascotita.getNombre() + " te extrañaba.");      
+                                Animal(in, usuarios[eleccion - 1], null);
+                            } 
+                            else if (mascotita instanceof Tortuga) {
+                                System.out.println("¡Bienvenido de vuelta! Tu tortuga " 
+                            + mascotita.getNombre() + " te extrañaba.");
+                                Animal(in, usuarios[eleccion - 1], null);
+                            } 
+                            else if (mascotita instanceof Guacamaya) {
+                                System.out.println("¡Bienvenido de vuelta! Tu guacamaya " 
+                            + mascotita.getNombre() + " te extrañaba.");
+                                Animal(in, usuarios[eleccion - 1], null);
+                            }
+                		}
+                		else
+                			Mascotas(in, usuarios[eleccion - 1]);
+                	}
+                	else
+                		break;	
+                }
+                break;                
+            case 0:
+                ejecutarMenu = true;
+                System.out.println("¡Gracias por jugar PetLife!");
+                break;
+
+            default:
+                System.out.println("Opción no válida.");
+        }
+    }
+	}
+	public static void Mascotas(Scanner in, Usuario usuarioActual)
+	{
+		boolean salir = false;
+		while(!(salir))
+		{
+			Mascota[] mascotas = new Mascota[5];
 			System.out.println("--------------------------------------------------------------------------------");
 			System.out.println("   >> Ingresa el número de tu elección: \n");
 			System.out.println("(1) PERRO                (2) GATO\r\n"
@@ -46,89 +132,96 @@ public class Main {
 					+ "--------------------------------------------------------------------------------\r\n"
 					+ "   (0) para SALIR\r\n"
 					+ "--------------------------------------------------------------------------------\r\n");
-			int opcion;
-			if (in.hasNextInt()) {
-                opcion = in.nextInt();
-                if (opcion > 4) {
-                	System.out.println("ingrese una opción válida");
-                }
-            } 
-			else {
-                System.out.println("Ingrese un número válido.");
-                in.next();
-                continue;
-            }
-			switch(opcion) {
-			case 0:
-				{
-					ejecutarMenu = true;
-					System.out.println("¡Hasta luego!");
+				int opcion;
+				if (in.hasNextInt()) {
+	                opcion = in.nextInt();
+	                if (opcion > 4 || opcion < 0) {
+	                	System.out.println("ingrese una opción válida");
+	                	continue;
+	                }
+	            } 
+				else {
+	                System.out.println("Ingrese un número válido.");
+	                in.next();
+	                continue;
+	            }
+				switch(opcion) {
+				case 0:
+					{
+						salir = true;
+						System.out.println("¡Hasta luego!");
+					}
+					break;
+				case 1:
+					{
+						Perro perro = new Perro();	
+						Mascota mascotaEspecie = perro;
+						especie = "perro";
+						salir = Animal(in, usuarioActual, mascotaEspecie);
+					}
+					break;
+				case 2:
+					{
+						Gato gato = new Gato();
+						Mascota mascotaEspecie = gato;
+						especie = "gato";
+						salir = Animal(in, usuarioActual, mascotaEspecie);
+					}
+					break;
+				case 3:
+					{
+						Tortuga tortuga = new Tortuga();
+						Mascota mascotaEspecie = tortuga;
+						especie = "tortuga";
+						salir = Animal(in, usuarioActual, mascotaEspecie);
+					}
+					break;
+				case 4:
+					{
+						Guacamaya guacamaya = new Guacamaya();
+						Mascota mascotaEspecie = guacamaya;
+						especie = "guacamaya";
+						salir = Animal(in, usuarioActual, mascotaEspecie);
+					}
+					break;
+				default:
+					break;
 				}
-				break;
-			case 1:
-				{
-					Perrinho(in);
-				}
-				break;
-			case 2:
-				{
-					System.out.println("niggeeeer");
-				}
-				break;
-			case 3:
-				{
-					Perrinho(in);
-				}
-				break;
-			case 4:
-				{
-					System.out.println("niggeeeer");
-				}
-				break;
-			default:
-				break;
 			}
 		}
-	}
-	// separé el main en varias subclases para cada mascota
 	
-	public static void Perrinho(Scanner entrada) {
-		Perro perro = new Perro();
+	// separé el main en varias subclases para cada mascota ACT: PUES YA NO bacteria🦠🦠🦠🦠🦠🧫
+	
+	public static boolean Animal(Scanner entrada, Usuario usuarioActual, Mascota mascotaEspecie) {	
 		Scanner in = new Scanner(System.in);
+		/*
 		System.out.println("   ^");
         System.out.println("  / \\__");
         System.out.println(" (     0\\__");
         System.out.println(" /         /");
         System.out.println("/   (_____/");
         System.out.println("/_____/   U");
-		System.out.println("¿Cómo se va a llamar tu perro?");
-		perro.setNombre(in.nextLine());
-		
-		System.out.println(perro.getNombre() + " quiere jugar a la pelota!");
-		System.out.println("(1) Ignorar\n(2) Jugar");
+        */    
+        if(usuarioActual.tieneMascota() == false)
+        {        	
+			System.out.println("¿Cómo se va a llamar tu " + especie + "?");
+			mascotaEspecie.setNombre(in.nextLine());
+        }
+        //No encontré forma de optimizarlo ACT: Sí encontré jeje
+        if(!(usuarioActual.tieneMascota()))    
+        	usuarioActual.setMascota(mascotaEspecie);
+        	
+        
+        
+        if(usuarioActual.getMascota().getHambre() >= 60)
+        {
+        	eventoHambre(in, usuarioActual, mascotaEspecie);
+        }
+        if(usuarioActual.getMascota().getFelicidad() < 65 && usuarioActual.getMascota().getEnergia() >= 20)
+        {
+        	eventoJugar(in, usuarioActual, mascotaEspecie);   
+        }
 		int opcion = 0;
-		while(!(0 < opcion || opcion > 2))
-		{
-			if (in.hasNextInt()) {
-				opcion = in.nextInt();
-			switch(opcion) {
-			case 1:
-				{
-					System.out.println(perro.getNombre() + " está triste.");
-					System.out.println("Felicidad: " + perro.getFelicidad());
-				}
-				break;
-			case 2:
-				{
-					perro.jugar();
-				}
-				break;
-			default:
-				System.out.println("Dato inválido");
-				continue;
-			}
-		}
-		opcion = 0;
 		//Escoger siguiente acción!!!
 		while(!(opcion == 4)) {
 			System.out.println("(1) Dormir\n(2) Jugar\n(3) Alimentar\n(4) Abandonar\n(5) Ver estadísticas \n(6) Volver al menú principal");
@@ -137,35 +230,108 @@ public class Main {
 			switch(opcion) {
 			case 1:
 			{
-				perro.dormir();
+				usuarioActual.getMascota().dormir();
 			}
 			break;
 			case 2:
 			{
-				perro.jugar();
+				usuarioActual.getMascota().jugar();
 			}
 			continue;
 			case 3:
 			{
-				perro.alimentar();
+				usuarioActual.getMascota().alimentar();
 			}
 			continue;
 			case 4:
 			{
 				System.out.println("Adiós amigo...");
-				break;
+				try {
+					Thread.sleep(1500);
+				} catch (InterruptedException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+				return true;
 			}
 			case 5:
 			{
-				perro.estadoMascota();
+				usuarioActual.getMascota().estadoMascota();
+				continue;
 			}
 			case 6:
 			{
 				opcion = 4;
+				continue;
+			}
+			default:
+				opcion = 0;
 				break;
 			}
+		}
+	return false;
+		
+}
+	public static void eventoJugar(Scanner entrada, Usuario usuarioActual, Mascota mascotaEspecie)
+	{
+		Scanner in = new Scanner(System.in);
+		int opcion = 0;
+		while(!(0 < opcion || opcion > 2))
+		{
+			System.out.println(usuarioActual.getMascota().getNombre() + " quiere jugar contigo!");
+    		System.out.println("(1) Ignorar\n(2) Jugar");
+			if (in.hasNextInt()) {
+				opcion = in.nextInt();
+			switch(opcion) {
+			case 1:
+				{
+					usuarioActual.getMascota().triste();
+					System.out.println(usuarioActual.getMascota().getNombre() + " está triste.");					
+					System.out.println("Felicidad: " + usuarioActual.getMascota().getFelicidad());
+					usuarioActual.getMascota().estadoMascota();
+				}
+				break;
+			case 2:
+				{
+					usuarioActual.getMascota().jugar();
+				}
+				break;
+			default:
+				System.out.println("Dato inválido");
+				continue;
 			}
 		}
 	}
 }
-}
+	public static void eventoHambre(Scanner entrada, Usuario usuarioActual, Mascota mascotaEspecie)
+	{
+		Scanner in = new Scanner(System.in);
+		int opcion = 0;
+		while(!(0 < opcion || opcion > 2))
+		{
+			System.out.println(usuarioActual.getMascota().getNombre() + " quiere comer algo...");
+			System.out.println("(1) Ignorar\n(2) Alimentar");
+			if (in.hasNextInt()) {
+				opcion = in.nextInt();
+			switch(opcion) {
+			case 1:
+				{
+					usuarioActual.getMascota().triste();
+					usuarioActual.getMascota().hambre();
+					System.out.println(usuarioActual.getMascota().getNombre() + " está triste y hambriento...");					
+					System.out.println("Felicidad: " + usuarioActual.getMascota().getFelicidad());
+					usuarioActual.getMascota().estadoMascota();
+				}
+				break;
+			case 2:
+				{
+					usuarioActual.getMascota().alimentar();
+				}
+				break;
+			default:
+				System.out.println("Dato inválido");
+				continue;
+			}
+		}
+	}
+}}

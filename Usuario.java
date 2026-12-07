@@ -4,6 +4,10 @@ public class Usuario {
 	String nombre;
 	private Mascota mascota;
 
+	public Usuario(String nombre) {
+        this.nombre = nombre;
+        this.mascota = null;
+    }
 	public String getNombre() {
 		return nombre;
 	}
@@ -15,5 +19,9 @@ public class Usuario {
 	}
 	public void setMascota(Mascota mascota) {
 		this.mascota = mascota;
-	}	
+	}
+
+    public boolean tieneMascota() {
+        return mascota != null;
+    }
 }
