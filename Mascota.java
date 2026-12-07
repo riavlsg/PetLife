@@ -81,6 +81,32 @@ public class Mascota {
 		estadoMascota();
 	}
 	public void estadoMascota() {
-		System.out.println("Felicidad: " + getFelicidad() + "\nEnergía: " + getEnergia() + "\nHambre: " + getHambre());
+		imprimirBarras(energia, hambre, felicidad);
 	}
+	public static String crearBarra(String etiqueta, int valor) {
+        // Limita el valor entre 0 y 100
+        int porcentaje = Math.max(0, Math.min(100, valor));
+        int totalBloques = 20;
+        int bloquesLlenos = (int) Math.round((porcentaje / 100.0) * totalBloques);
+
+        StringBuilder sb = new StringBuilder();
+        sb.append(etiqueta).append(" [");
+
+        for (int i = 0; i < totalBloques; i++) {
+            if (i < bloquesLlenos) {
+                sb.append("█"); // Si tu consola no muestra '█', puedes usar '#'
+            } else {
+                sb.append("░"); // Si prefieres ASCII puro, puedes usar '-' o '.'
+            }
+        }
+
+        sb.append("] ").append(porcentaje).append("%");
+        return sb.toString();
+    }
+	public static void imprimirBarras(int energia, int hambre, int felicidad) {
+        System.out.println("=== ESTADO ACTUAL ===");
+        System.out.println(crearBarra("Energía  ", energia));
+        System.out.println(crearBarra("Hambre   ", hambre));
+        System.out.println(crearBarra("Felicidad", felicidad));
+    }
 }
