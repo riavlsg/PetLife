@@ -290,13 +290,12 @@ public class Main {
 		}
 	}
 }
-	public static void eventoHambre(Scanner entrada, Usuario usuarioActual, Mascota mascotaEspecie)
-	{
+	public static void eventoHambre(Scanner entrada, Usuario usuarioActual, Mascota mascotaEspecie) {
 		Scanner in = new Scanner(System.in);
 		int opcion = 0;
 		while(!(0 < opcion || opcion > 2))
 		{
-			System.out.println(usuarioActual.getMascota().getNombre() + " quiere comer algo...");
+			System.out.println(obtenerMensajeHambre(mascotaEspecie));
 			System.out.println("(1) Ignorar\n(2) Alimentar");
 			if (in.hasNextInt()) {
 				opcion = in.nextInt();
@@ -317,7 +316,20 @@ public class Main {
 			default:
 				System.out.println("Dato inválido");
 				continue;
+				}
 			}
 		}
 	}
-}}
+	private static String obtenerMensajeHambre(Mascota mascota) {
+	    String nombre = mascota.getNombre();
+	    if (mascota instanceof Gato) {
+	        return nombre + " quiere comer pollito...";
+	    } else if (mascota instanceof Perro) {
+	        return nombre + " quiere comer croquetas...";
+	    } else if (mascota instanceof Tortuga) {
+	        return nombre + " quiere comer zanahoria...";
+	    } else {
+	        return nombre + " quiere comer fruta...";
+	    }
+	}
+}

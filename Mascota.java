@@ -60,10 +60,16 @@ public class Mascota {
     }
 
     public void dormir() {
-        System.out.println("Pusiste a " + nombre + " a dormir.");
-        setEnergia(energia + 50);
-        setHambre(hambre + 10);
-        setFelicidad(felicidad - 5);
+        if (getEnergia() == 100) {
+        	System.out.println(nombre + " no tiene sueño.");
+        	setEnergia(getEnergia());
+        }
+        else {
+        	System.out.println("Shh... " + nombre + " está durmiendo.");
+            setEnergia(energia + 50);
+            setHambre(hambre + 10);
+            setFelicidad(felicidad - 5);
+        }
         estadoMascota();
     }
     
