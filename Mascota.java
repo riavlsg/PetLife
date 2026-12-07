@@ -8,18 +8,20 @@ public class Mascota {
     private int edad;
     private int energia = 70;
     private int hambre = rand.nextInt(85) + 25;
-    private int felicidad = rand.nextInt(65) + 25;
+    private int felicidad = rand.nextInt(60) + 25;
+    private boolean necesidadUnica = true;  
  
 
     public Mascota() {
     }
 
-    public Mascota(String nombre, int edad, int energia, int hambre, int felicidad) {
+    public Mascota(String nombre, int edad, int energia, int hambre, int felicidad, boolean necesidadUnica) {
         this.nombre = nombre;
         this.edad = edad;
         this.energia = limitar(energia);
         this.hambre = limitar(hambre);
         this.felicidad = limitar(felicidad);
+        this.necesidadUnica = necesidadUnica;
     }
 
     private int limitar(int valor) {
@@ -30,6 +32,8 @@ public class Mascota {
     public void setNombre(String nombre) { this.nombre = nombre; }
     public int getEdad() { return edad; }
     public void setEdad(int edad) { this.edad = edad; }
+    public boolean getNecesidadUnica() { return necesidadUnica; }
+    public void setNecesidadUnica(boolean necesidadUnica) { this.necesidadUnica = necesidadUnica; }
     public int getEnergia() { return energia; }
     public void setEnergia(int energia) { this.energia = limitar(energia); }
     public int getHambre() { return hambre; }
@@ -50,7 +54,12 @@ public class Mascota {
     public void jugar() {
         if (energia < 20) {
             System.out.println(nombre + " está demasiado cansado para jugar. Déjalo descansar.");
-        } else {
+        } 
+        else if (hambre >= 70)
+        {
+        	System.out.println(nombre + " está demasiado hambriento para jugar. Dale de comer.");
+        }
+        else {
             setEnergia(energia - 20);
             setHambre(hambre + 10);
             setFelicidad(felicidad + 25);
@@ -79,6 +88,13 @@ public class Mascota {
     
     public void hambre() {
     	setHambre(hambre + 30);
+    }
+    
+    public void necesidadUnica() {
+    	setNecesidadUnica(false);
+    	setHambre(hambre + 30);
+    	setEnergia(energia - 25);
+    	setFelicidad(felicidad + 50);
     }
     
     public void estadoMascota() {

@@ -202,6 +202,7 @@ public class Main {
         //No encontré forma de optimizarlo ACT: Sí encontré jeje
         if(!(usuarioActual.tieneMascota()))    
         	usuarioActual.setMascota(mascotaEspecie);
+        //Eventos basados en probabilidades al inicializar la mascota por primera vez
         if(usuarioActual.getMascota().getHambre() >= 60)
         {
         	eventoHambre(in, usuarioActual, mascotaEspecie);
@@ -210,10 +211,12 @@ public class Main {
         {
         	eventoJugar(in, usuarioActual, mascotaEspecie);   
         }
+        //Evento que sucede el 100% de veces al inicializar la mascota cualquier vez
+        eventoNecesidad(in, usuarioActual, mascotaEspecie);   
 		int opcion = 0;
 		//Escoger siguiente acción!!!
-		while(!(opcion == 4)) {
-			System.out.println("(1) Dormir\n(2) Jugar\n(3) Alimentar\n(4) Abandonar\n(5) Ver estadísticas \n(6) Volver al menú principal");
+		while(!(opcion == 5)) {
+			System.out.println("(1) Dormir\n(2) Jugar\n(3) Alimentar\n(4) Pasar día \n(5) Menú principal ");
 			if(in.hasNextInt()) 
                 opcion = in.nextInt();
 			switch(opcion) {
@@ -234,6 +237,35 @@ public class Main {
 			continue;
 			case 4:
 			{
+				if(usuarioActual.getMascota().getHambre() < 60)
+				{
+					System.out.println("Buenas noches " + usuarioActual.getMascota().getNombre() + "🌑🌑🌑😴😴" );
+					try {
+						Thread.sleep(750);
+					} catch (InterruptedException e) {
+						// TODO Auto-generated catch block
+						e.printStackTrace();
+					}
+					System.out.println("...");
+					usuarioActual.getMascota().triste();
+					usuarioActual.getMascota().hambre();
+					usuarioActual.getMascota().hambre();
+					try {
+						Thread.sleep(1000);
+					} catch (InterruptedException e) {
+						// TODO Auto-generated catch block
+						e.printStackTrace();
+					}
+					System.out.println("Buenos días!!! ☀️☀️☀️");
+				    eventoNecesidad(in, usuarioActual, mascotaEspecie);
+				}
+				else
+					System.out.println( usuarioActual.getMascota().getNombre() + " tiene demasiada hambre para pasar la noche...");
+				   			    
+			}
+			continue;
+			case 5:
+			{
 				System.out.println("Adiós amigo...");
 				try {
 					Thread.sleep(1500);
@@ -241,17 +273,7 @@ public class Main {
 					// TODO Auto-generated catch block
 					e.printStackTrace();
 				}
-				return true;
-			}
-			case 5:
-			{
-				usuarioActual.getMascota().estadoMascota();
-				continue;
-			}
-			case 6:
-			{
-				opcion = 4;
-				continue;
+				return true;		
 			}
 			default:
 				opcion = 0;
@@ -295,7 +317,7 @@ public class Main {
 		int opcion = 0;
 		while(!(0 < opcion || opcion > 2))
 		{
-			System.out.println(obtenerMensajeHambre(mascotaEspecie));
+			System.out.println(obtenerMensajeHambre(usuarioActual, mascotaEspecie));
 			System.out.println("(1) Ignorar\n(2) Alimentar");
 			if (in.hasNextInt()) {
 				opcion = in.nextInt();
@@ -320,16 +342,54 @@ public class Main {
 			}
 		}
 	}
-	private static String obtenerMensajeHambre(Mascota mascota) {
-	    String nombre = mascota.getNombre();
-	    if (mascota instanceof Gato) {
-	        return nombre + " quiere comer pollito...";
-	    } else if (mascota instanceof Perro) {
-	        return nombre + " quiere comer croquetas...";
-	    } else if (mascota instanceof Tortuga) {
-	        return nombre + " quiere comer zanahoria...";
+	
+	public static void eventoNecesidad(Scanner entrada, Usuario usuarioActual, Mascota mascotaEspecie) {
+		int opcion = 0;
+	    if (usuarioActual.getMascota() instanceof Gato) {
+	        System.out.println(usuarioActual.getMascota().getNombre() + " quiere intentar cazar..."); 
+	    } else if (usuarioActual.getMascota() instanceof Perro) {
+	        System.out.println(usuarioActual.getMascota().getNombre() + " quiere salir a correr..."); 
+	    } else if (usuarioActual.getMascota() instanceof Tortuga) {
+	        System.out.println(usuarioActual.getMascota().getNombre() + " quiere estar bajo el agua..."); 
 	    } else {
-	        return nombre + " quiere comer fruta...";
+	        System.out.println(usuarioActual.getMascota().getNombre() + " quiere probar sus alas..."); 
+	    }	
+	    while(opcion != 1 && opcion != 2)
+	    {
+			System.out.println("1- Realizar actividad");
+			System.out.println("2- Ignorar...");
+	    	if (entrada.hasNextInt()) {
+				opcion = entrada.nextInt();
+		    }
+		    if(opcion == 1)
+		    {
+		    	System.out.println(usuarioActual.getMascota().getNombre() + " se siente mucho mejor!");
+		    	usuarioActual.getMascota().necesidadUnica();
+		    	usuarioActual.getMascota().estadoMascota();
+		    	if(usuarioActual.getMascota().getHambre() > 65)
+		    		System.out.println(usuarioActual.getMascota().getNombre() + " podría comer algo...");
+		    }
+		    else if(opcion == 2)
+		    {
+		    	System.out.println("Procura a tu " + usuarioActual.getMascota().getNombre());
+		    	usuarioActual.getMascota().triste();
+		    	usuarioActual.getMascota().triste();
+		    	usuarioActual.getMascota().estadoMascota();
+		    }
+		    			  
+	    }
+	    
+	    	
+	}
+	private static String obtenerMensajeHambre(Usuario usuarioActual, Mascota mascotaEspecie) {
+	    if (usuarioActual.getMascota() instanceof Gato) {
+	        return usuarioActual.getMascota().getNombre() + " quiere comer pollito...";
+	    } else if (usuarioActual.getMascota() instanceof Perro) {
+	        return usuarioActual.getMascota().getNombre() + " quiere comer croquetas...";
+	    } else if (usuarioActual.getMascota() instanceof Tortuga) {
+	        return usuarioActual.getMascota().getNombre() + " quiere comer zanahoria...";
+	    } else {
+	        return usuarioActual.getMascota().getNombre() + " quiere comer fruta...";
 	    }
 	}
 }
