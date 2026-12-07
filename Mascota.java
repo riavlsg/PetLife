@@ -117,5 +117,6 @@ public class Mascota {
         System.out.println(crearBarra("Energía  ", energia));
         System.out.println(crearBarra("Hambre   ", hambre));
         System.out.println(crearBarra("Felicidad", felicidad));
+        System.out.println("");
     }
 }

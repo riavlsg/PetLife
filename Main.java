@@ -256,7 +256,7 @@ public class Main {
 						// TODO Auto-generated catch block
 						e.printStackTrace();
 					}
-					System.out.println("Buenos días!!! ☀️☀️☀️");
+					System.out.println("¡Buenos días! ☀️☀️☀️");
 				    eventoNecesidad(in, usuarioActual, mascotaEspecie);
 				}
 				else
@@ -356,14 +356,14 @@ public class Main {
 	    }	
 	    while(opcion != 1 && opcion != 2)
 	    {
-			System.out.println("1- Realizar actividad");
-			System.out.println("2- Ignorar...");
+			System.out.println("(1) Realizar actividad");
+			System.out.println("(2) Ignorar...");
 	    	if (entrada.hasNextInt()) {
 				opcion = entrada.nextInt();
 		    }
 		    if(opcion == 1)
 		    {
-		    	System.out.println(usuarioActual.getMascota().getNombre() + " se siente mucho mejor!");
+		    	System.out.println("¡" + usuarioActual.getMascota().getNombre() + " se siente mucho mejor!");
 		    	usuarioActual.getMascota().necesidadUnica();
 		    	usuarioActual.getMascota().estadoMascota();
 		    	if(usuarioActual.getMascota().getHambre() > 65)
@@ -375,11 +375,8 @@ public class Main {
 		    	usuarioActual.getMascota().triste();
 		    	usuarioActual.getMascota().triste();
 		    	usuarioActual.getMascota().estadoMascota();
-		    }
-		    			  
+		    }	  
 	    }
-	    
-	    	
 	}
 	private static String obtenerMensajeHambre(Usuario usuarioActual, Mascota mascotaEspecie) {
 	    if (usuarioActual.getMascota() instanceof Gato) {
